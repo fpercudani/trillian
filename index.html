@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRILLIAN — Beats</title>
+<meta name="description" content="TRILLIAN — trap & hip hop instrumentals, produced in Milan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Public+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e1114;           /* notte */
+  --ink-2:#161b20;
+  --paper:#F4F2ED;
+  --brass:#B08D57;
+  --brass-soft:rgba(176,141,87,.35);
+  --smoke:rgba(244,242,237,.55);
+  --smoke-2:rgba(244,242,237,.28);
+  --hair:rgba(244,242,237,.12);
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --sans:'Public Sans', -apple-system, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-weight:300;
+     font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+::selection{background:var(--brass);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 6vw}
+.eyebrow{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;font-weight:600;color:var(--brass)}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(14,17,20,.92);backdrop-filter:blur(10px);border-color:var(--hair)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 6vw}
+.brand{font-family:var(--serif);font-size:1.3rem;letter-spacing:.22em;font-weight:500}
+.brand span{color:var(--brass)}
+nav ul{display:flex;gap:2.4rem;list-style:none}
+nav a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+      color:var(--smoke);transition:color .3s}
+nav a:hover{color:var(--brass)}
+
+/* ---------- hero ---------- */
+.hero{min-height:82vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;
+      padding:9rem 0 5rem}
+.hero::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 52px,rgba(244,242,237,.028) 52px 53px)}
+.hero::after{content:"";position:absolute;left:-15vw;top:-30vh;width:70vw;height:120vh;
+  background:radial-gradient(closest-side,rgba(176,141,87,.14),transparent 70%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,9vw,7rem);line-height:.98;letter-spacing:.01em}
+.hero h1 em{font-style:italic;color:var(--brass)}
+.hero .tag{margin-top:1.8rem;max-width:46ch;color:var(--smoke);font-size:1rem}
+.hero .meta{margin-top:2.6rem;display:flex;gap:2.6rem;flex-wrap:wrap}
+.hero .meta div{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--smoke-2)}
+.hero .meta b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:400;
+              letter-spacing:.04em;color:var(--paper);text-transform:none;margin-top:.2rem}
+
+/* ---------- beats tracklist ---------- */
+section{padding:6rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.sec-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,4vw,2.8rem)}
+.sec-head .note{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke-2);font-weight:600}
+
+.tracklist{border-top:1px solid var(--hair)}
+.track{display:grid;grid-template-columns:56px 22px 1fr auto auto auto;gap:1.6rem;align-items:center;
+       padding:1.5rem 0;border-bottom:1px solid var(--hair);transition:background .25s,padding-left .25s;cursor:pointer}
+.track:hover{background:rgba(244,242,237,.02);padding-left:.7rem}
+.track.playing{background:rgba(176,141,87,.06)}
+.play-btn{width:44px;height:44px;border:1px solid var(--brass-soft);border-radius:0;background:none;
+  color:var(--brass);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;transition:all .3s;position:relative;flex-shrink:0}
+.play-btn::after{content:"";position:absolute;inset:3px;border:1px solid rgba(176,141,87,.18);pointer-events:none}
+.track:hover .play-btn, .track.playing .play-btn{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+
+/* subtle EQ bars on the playing row (brass, no glow) */
+.eq{display:flex;gap:3px;align-items:flex-end;height:20px;opacity:0;transition:opacity .3s;width:22px;flex-shrink:0}
+.track.playing .eq{opacity:1}
+.eq i{width:3px;background:var(--brass);animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(1){height:45%;animation-delay:0s}
+.eq i:nth-child(2){height:90%;animation-delay:.2s}
+.eq i:nth-child(3){height:65%;animation-delay:.4s}
+@keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.track.playing.paused .eq i{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none;transform:none}}
+
+.t-title{min-width:0}
+.t-title h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;letter-spacing:.03em;line-height:1.2;
+            white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-title .tags{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--smoke-2);font-weight:600;margin-top:.25rem}
+.t-key,.t-bpm{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);font-weight:600;text-align:right}
+.t-key b,.t-bpm b{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:400;color:var(--paper);letter-spacing:.02em}
+.t-get{border:1px solid var(--hair);padding:.6rem 1.3rem;font-size:.64rem;letter-spacing:.22em;
+       text-transform:uppercase;font-weight:600;color:var(--smoke);transition:all .3s}
+.t-get:hover{border-color:var(--brass);color:var(--brass)}
+.list-note{margin-top:1.6rem;font-size:.8rem;color:var(--smoke-2)}
+
+/* ---------- licensing ---------- */
+.lic{background:var(--ink-2);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.lic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.lic-card{background:var(--ink-2);padding:2.6rem 2.2rem;display:flex;flex-direction:column;gap:1rem}
+.lic-card h3{font-family:var(--serif);font-weight:400;font-size:1.5rem}
+.lic-card .price{font-family:var(--serif);font-size:2.2rem;color:var(--brass)}
+.lic-card ul{list-style:none;font-size:.86rem;color:var(--smoke);display:flex;flex-direction:column;gap:.45rem}
+.lic-card ul li::before{content:"— ";color:var(--brass)}
+.lic-card .small{font-size:.72rem;color:var(--smoke-2);margin-top:auto}
+
+/* ---------- about / contact ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start}
+.about-grid .big{font-family:var(--serif);font-size:1.5rem;line-height:1.5;font-weight:400}
+.about-grid .big em{color:var(--brass);font-style:italic}
+.c-item{padding:1.2rem 0;border-bottom:1px solid var(--hair)}
+.c-item .k{font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);font-weight:600;display:block;margin-bottom:.3rem}
+.c-item .v{font-family:var(--serif);font-size:1.2rem}
+.c-item a:hover{color:var(--brass)}
+
+/* ---------- player bar ---------- */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(14,17,20,.97);
+  border-top:1px solid var(--brass-soft);backdrop-filter:blur(12px);
+  transform:translateY(110%);transition:transform .4s ease}
+.player.on{transform:none}
+.player-inner{max-width:1060px;margin:0 auto;padding:1rem 6vw;display:grid;
+  grid-template-columns:auto 1fr auto;gap:1.6rem;align-items:center}
+.p-play{width:46px;height:46px;border:1px solid var(--brass);background:var(--brass);color:var(--ink);
+  cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.p-play:hover{background:transparent;color:var(--brass)}
+.p-mid{min-width:0}
+.p-title{font-family:var(--serif);font-size:1.1rem;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-bar{margin-top:.5rem;height:2px;background:var(--hair);cursor:pointer;position:relative}
+.p-fill{position:absolute;left:0;top:0;bottom:0;background:var(--brass);width:0%}
+.p-time{font-size:.68rem;letter-spacing:.14em;color:var(--smoke-2);font-weight:600;font-variant-numeric:tabular-nums}
+
+footer{padding:3rem 0;font-size:.76rem;color:var(--smoke-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer a:hover{color:var(--brass)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+@media (max-width:860px){
+  .lic-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .track{grid-template-columns:48px 1fr auto}
+  .t-key,.t-bpm,.eq{display:none}
+  nav ul{gap:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="nav">
+    <a class="brand" href="#">TRILLIAN<span>.</span></a>
+    <nav>
+      <ul>
+        <li><a href="#beats">Beats</a></li>
+        <li><a href="#licensing">Licensing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Milano · Trap &amp; Hip Hop Instrumentals</span>
+    <h1>Beats, cut like a <em>suit</em>.</h1>
+    <p class="tag">Dark melodies, tailored drums. Produced in Milan, delivered worldwide.
+    Press play below — every beat streams straight from this page.</p>
+    <div class="meta">
+      <div>Sound<b>Dark Trap · Drill · Melodic</b></div>
+      <div>Delivery<b>Untagged WAV + Stems</b></div>
+      <div>Response<b>Within 24h</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEATS ================= -->
+<section id="beats">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>The catalogue</h2>
+      <span class="note">Click to play · tap Get for licensing</span>
+    </div>
+    <div class="tracklist" id="tracklist"><!-- rows injected by script --></div>
+    <p class="list-note">Streams are tagged previews. Purchases deliver untagged WAV and
+    trackout stems within 24 hours.</p>
+  </div>
+</section>
+
+<!-- ================= LICENSING ================= -->
+<section id="licensing" class="lic">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Licensing</h2>
+      <span class="note">Simple terms, in writing</span>
+    </div>
+    <div class="lic-grid reveal">
+      <div class="lic-card">
+        <h3>Lease</h3>
+        <div class="price">€49</div>
+        <ul>
+          <li>Untagged MP3 + WAV</li>
+          <li>Up to 100k streams</li>
+          <li>Non-exclusive</li>
+          <li>Credit: “prod. TRILLIAN”</li>
+        </ul>
+        <p class="small">For demos, singles and building a catalogue.</p>
+      </div>
+      <div class="lic-card">
+        <h3>Premium</h3>
+        <div class="price">€149</div>
+        <ul>
+          <li>WAV + trackout stems</li>
+          <li>Up to 1M streams</li>
+          <li>Music video allowed</li>
+          <li>Non-exclusive</li>
+        </ul>
+        <p class="small">For releases meant to travel.</p>
+      </div>
+      <div class="lic-card">
+        <h3>Exclusive</h3>
+        <div class="price">On request</div>
+        <ul>
+          <li>Full exclusive rights</li>
+          <li>Stems + project notes</li>
+          <li>Beat removed from catalogue</li>
+          <li>Contract in writing</li>
+        </ul>
+        <p class="small">One owner. Write with the beat name.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT / CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="big">Every beat here is finished work — tuned 808s, tailored drums,
+        mixed to translate from AirPods to club systems. <em>No loops left raw, no
+        placeholders.</em> If you hear the record in it, let’s talk.</p>
+      </div>
+      <div class="reveal">
+        <div class="c-item"><span class="k">Email</span><span class="v"><a href="mailto:trillian.beats@example.com">trillian.beats@example.com</a></span></div>
+        <div class="c-item"><span class="k">Instagram</span><span class="v"><a href="#" >@trillian</a></span></div>
+        <div class="c-item"><span class="k">YouTube</span><span class="v"><a href="#">/@trillianbeats</a></span></div>
+        <div class="c-item"><span class="k">BeatStars</span><span class="v"><a href="#">/trillian</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 TRILLIAN — All beats written &amp; produced by TRILLIAN</div>
+    <div><a href="#beats">Back to the catalogue ↑</a></div>
+  </div>
+</footer>
+
+<!-- ================= PLAYER BAR ================= -->
+<div class="player" id="player">
+  <div class="player-inner">
+    <button class="p-play" id="pPlay" aria-label="Play/Pause">►</button>
+    <div class="p-mid">
+      <div class="p-title" id="pTitle">—</div>
+      <div class="p-bar" id="pBar"><div class="p-fill" id="pFill"></div></div>
+    </div>
+    <div class="p-time" id="pTime">0:00 / 0:00</div>
+  </div>
+</div>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+/* ============================================================
+   YOUR BEATS — edit this list only.
+   1) Put your mp3 files in the SAME FOLDER as this html file
+   2) One line per beat: title, key, bpm, file name, tags, get-link
+   3) Save, refresh. That's the whole upload process.
+   ============================================================ */
+const BEATS = [
+  { title:"TOO LATE", key:"F min",  bpm:142, file:"too-late.mp3", tags:"Dark Trap · Bells",    link:"mailto:trillian.beats@example.com?subject=Too Late" },
+];
+
+/* ---------- render tracklist ---------- */
+const list = document.getElementById('tracklist');
+BEATS.forEach((b, i) => {
+  const row = document.createElement('div');
+  row.className = 'track reveal';
+  row.innerHTML = `
+    <button class="play-btn" aria-label="Play ${b.title}">►</button>
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="t-title"><h3>${b.title}</h3><div class="tags">${b.tags}</div></div>
+    <div class="t-key">Key<b>${b.key}</b></div>
+    <div class="t-bpm">BPM<b>${b.bpm}</b></div>
+    <a class="t-get" href="${b.link}" onclick="event.stopPropagation()">Get</a>`;
+  row.addEventListener('click', () => toggle(i));
+  list.appendChild(row);
+});
+
+/* ---------- player logic ---------- */
+const audio = document.getElementById('audio');
+const player = document.getElementById('player');
+const pPlay = document.getElementById('pPlay');
+const pTitle = document.getElementById('pTitle');
+const pFill = document.getElementById('pFill');
+const pBar = document.getElementById('pBar');
+const pTime = document.getElementById('pTime');
+let current = -1;
+
+function rows(){ return document.querySelectorAll('.track'); }
+function setIcons(){
+  rows().forEach((r, i) => {
+    const btn = r.querySelector('.play-btn');
+    const active = i === current && !audio.paused;
+    btn.textContent = active ? '❚❚' : '►';
+    r.classList.toggle('playing', i === current);
+    r.classList.toggle('paused', i === current && audio.paused);
+  });
+  pPlay.textContent = audio.paused ? '►' : '❚❚';
+}
+function toggle(i){
+  if (current === i){ audio.paused ? audio.play() : audio.pause(); setIcons(); return; }
+  current = i;
+  audio.src = BEATS[i].file;
+  pTitle.textContent = BEATS[i].title + ' — ' + BEATS[i].key + ' · ' + BEATS[i].bpm + ' BPM';
+  player.classList.add('on');
+  audio.play().catch(() => {
+    pTitle.textContent = BEATS[i].title + ' — file not found: add "' + BEATS[i].file + '" next to this page';
+  });
+  setIcons();
+}
+pPlay.addEventListener('click', () => { if(current<0) return; audio.paused ? audio.play() : audio.pause(); setIcons(); });
+audio.addEventListener('play', setIcons);
+audio.addEventListener('pause', setIcons);
+audio.addEventListener('ended', () => { if (current < BEATS.length-1) toggle(current+1); else setIcons(); });
+
+const fmt = s => isFinite(s) ? Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0') : '0:00';
+audio.addEventListener('timeupdate', () => {
+  pFill.style.width = (audio.duration ? (audio.currentTime/audio.duration)*100 : 0) + '%';
+  pTime.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+});
+pBar.addEventListener('click', e => {
+  if (!audio.duration) return;
+  const r = pBar.getBoundingClientRect();
+  audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
+});
+
+/* ---------- header + reveals ---------- */
+const bar = document.getElementById('topbar');
+const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 40);
+onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
